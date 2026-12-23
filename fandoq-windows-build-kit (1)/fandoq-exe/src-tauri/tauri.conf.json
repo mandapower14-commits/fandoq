@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "fandoq",
+  "version": "1.0.0",
+  "identifier": "ir.fandoq.invoice",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "فاکتورساز فندق",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 380,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "category": "Business",
+    "shortDescription": "فاکتورساز فندق",
+    "longDescription": "مدیریت انبار، فروش و صدور فاکتور A4 و A5",
+    "publisher": "محمدامین حاجی زاده",
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "languages": [
+          "Persian"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

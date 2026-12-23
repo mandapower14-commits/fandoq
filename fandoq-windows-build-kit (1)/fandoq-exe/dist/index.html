@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5fae">
+<meta name="description" content="فاکتورساز فندق: مدیریت انبار، کالا، مشتری، فروش و صدور فاکتور A4 و A5 با عکس و کار آفلاین.">
+<title>فاکتورساز فندق</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f9; --card:#ffffff; --ink:#111418; --muted:#5b6676; --line:#dde3ec;
+  --blue:#1f5fae; --blue2:#2f7bd6; --head:#0d2b4e; --sky:#e9f1fb;
+  --side:#0d2b4e; --side-text:#c9dbf2; --side-muted:#9fb6d6;
+  --input:#ffffff; --ok:#1d7a4d; --okbg:#e3f5ec; --bad:#b42318; --badbg:#fde8e6;
+  --warn:#9a5b00; --warnbg:#fdf1dc; --shadow:0 1px 2px rgba(13,43,78,.06);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b1119; --card:#131b26; --ink:#e7edf5; --muted:#97a6bb; --line:#243143;
+  --blue:#4b8fe0; --blue2:#6aa6f0; --head:#a9ccf5; --sky:#1a2a3f;
+  --side:#070d15; --side-text:#b9cde6; --side-muted:#7f97b5;
+  --input:#0f1721; --ok:#4cc38a; --okbg:#133325; --bad:#ff8077; --badbg:#3a1b1b;
+  --warn:#f2b35c; --warnbg:#3a2a12; --shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;transition:background .15s,transform .05s,border-color .15s}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--blue2)}
+button.dark{background:var(--head);border-color:var(--head);color:var(--card)}
+button.ghost{background:transparent}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.small{min-height:36px;padding:0 12px;font-size:15px}
+button.round{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);width:100%;min-width:0}
+textarea{line-height:1.9;direction:rtl}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+h3{margin:0 0 10px;font-size:17px;color:var(--head)}
+.muted{color:var(--muted);font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:28px}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--side-text);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-weight:900;font-size:21px;color:#fff;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand b{font-size:19px;font-weight:900;color:#fff;display:block;line-height:1.2}
+.brand small{font-size:12px;color:var(--side-muted)}
+.side button{background:transparent;border:0;color:var(--side-text);text-align:right;padding:10px 14px;border-radius:12px;font-size:15px;min-height:46px}
+.side button:hover{background:rgba(255,255,255,.07)}
+.side button[aria-current="true"]{background:var(--blue);color:#fff}
+.side .foot{margin-top:auto;font-size:12px;color:var(--side-muted);padding:10px 8px}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:20px;color:var(--head)}
+.top .acts{display:flex;gap:6px;flex-wrap:wrap}
+.top .acts button{min-height:38px;font-size:14px}
+.bar{padding:12px 18px 0}
+.cmd{display:flex;gap:8px;flex-wrap:wrap}
+#cmd{flex:1;min-width:180px}
+.msg{padding:10px 14px;border-radius:12px;background:var(--sky);color:var(--head);min-height:42px;display:flex;align-items:center;font-size:15px}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+#view{padding:16px 18px 40px;min-width:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--blue)}
+.kpi.ok{border-top-color:var(--ok)}
+.kpi small{color:var(--muted);font-size:13px;display:block}
+.kpi b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--head)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{flex:1;min-width:150px;width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;min-height:36px;border-radius:999px;font-size:14px;padding:0 14px}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.line:last-child{border-bottom:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pcard.zero{border-color:var(--bad)}
+.pcard.low{border-color:var(--warn)}
+.pimg{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:38px;font-weight:900}
+.pbody{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pname{font-weight:700;font-size:16px;color:var(--head)}
+.tag{display:inline-block;background:var(--sky);border-radius:999px;padding:0 10px;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.low{background:var(--warnbg);color:var(--warn)}
+.badge.zero{background:var(--badbg);color:var(--bad)}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.stockctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.stockctl .n{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.pfoot{display:flex;gap:6px;padding:0 14px 14px}
+.pfoot button{flex:1}
+.modal{position:fixed;inset:0;background:rgba(5,12,22,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal.hidden{display:none}
+.sheet{background:var(--card);color:var(--ink);border-radius:18px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sheet h2{margin:0 0 14px;font-size:18px;color:var(--head)}
+.prev{margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prev img{width:110px;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.prev .ph{width:110px;height:110px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--muted);font-size:13px;border:1px dashed var(--line)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:var(--head);color:#fff;font-weight:700;padding:8px;text-align:right;white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl .num{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.qctl{display:inline-flex;align-items:center;gap:6px}
+.qctl button{min-height:32px;width:32px;padding:0;border-radius:10px}
+
+.paperwrap{max-width:100%;margin:0 auto}
+.paper{border:1px solid #d6dde8;border-radius:10px;overflow:hidden;background:#ffffff;color:#111418;font-size:13px}
+.paper .ph1{background:#1f5fae;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.paper .ph1 small{opacity:.9}
+.paper .lg{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#fff;margin-left:8px;vertical-align:middle}
+.paper .pc{padding:10px 14px;border-bottom:1px solid #e3e8f0;background:#f4f6f9;font-size:12px}
+.paper .pt{padding:0 6px}
+.paper .tots{padding:10px 14px;background:#f4f6f9;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.paper .tots div{display:flex;justify-content:space-between}
+.paper .tots .grand{font-size:16px;font-weight:900;color:#0d2b4e;border-top:2px solid #0d2b4e;padding-top:6px;margin-top:3px}
+.paper .pf{text-align:center;color:#6b7685;font-size:11px;padding:8px;border-top:1px solid #e3e8f0}
+.paper.a5{font-size:12px}
+
+.calc{max-width:360px;margin:0 auto}
+.disp{background:var(--head);color:#fff;border-radius:16px;padding:16px;text-align:left;direction:ltr;margin-bottom:12px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}
+.disp small{color:#9fb6d6;min-height:20px}
+.disp div{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{min-height:60px;font-size:22px;font-weight:700}
+.keys button.op{background:var(--sky);color:var(--blue);border-color:var(--sky)}
+.keys button.eq{background:var(--blue);color:#fff;border-color:var(--blue)}
+.keys button.cl{color:var(--bad)}
+.feat{padding-right:20px;line-height:2}
+.big{font-size:19px;font-weight:900;color:var(--head)}
+.bottom{display:none}
+.menu-btn{display:none;width:44px;padding:0;font-size:22px;min-height:44px}
+.logo svg,.tlogo svg,.logo img,.tlogo img{width:100%;height:100%;display:block;object-fit:cover}
+.logo.big{width:64px;height:64px;min-width:64px;border-radius:16px;background:transparent}
+.tlogo{width:34px;height:34px;flex:none;border-radius:10px;overflow:hidden}
+.check{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.seller{border-top:3px solid var(--blue)}
+.hidden{display:none!important}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:10;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)}
+  .bottom button{flex:1 0 auto;min-width:64px;background:transparent;color:var(--side-text);border:0;font-size:12px;min-height:54px;padding:0 4px}
+  .bottom button[aria-current="true"]{background:var(--blue);color:#fff}
+  #view{padding-bottom:120px}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .chips{display:none}
+}
+@media(min-width:901px){.brand-mobile{display:none}}
+@media(max-width:600px){
+  #view,.bar{padding-left:12px;padding-right:12px}
+  .top h1{font-size:17px}
+  .two{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pbody{padding:10px}
+  .pname{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo" id="sideLogo"></div><div><b>فندق</b><small>فاکتورساز فندق</small></div></div>
+    <button data-v="dash">داشبورد</button>
+    <button data-v="inv">کالاها و انبار</button>
+    <button data-v="sale">فروش</button>
+    <button data-v="fac">فاکتور</button>
+    <button data-v="cust">مشتریان</button>
+    <button data-v="calc">ماشین حساب</button>
+    <button data-v="about">درباره برنامه</button>
+    <button data-v="bak">تنظیمات و پشتیبان</button>
+    <div class="foot" id="saved1">ذخیره خودکار فعال است</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="row" style="gap:8px"><button class="menu-btn" data-a="drawer" aria-label="دسته‌بندی‌ها">☰</button><span class="tlogo" id="topLogo"></span><h1 id="title">داشبورد</h1></div>
+      <div class="acts">
+        <button data-a="theme" id="themeBtn" title="تغییر حالت روشن و تیره">حالت تیره</button>
+        <button data-a="undo" title="میانبر: Ctrl+Z">برگشت</button>
+        <button data-a="save" title="میانبر: Ctrl+S">ذخیره</button>
+      </div>
+    </header>
+    <div class="bar">
+      <div class="cmd">
+        <input id="cmd" autocomplete="off" placeholder="دستور سریع: مثلا  فروش پیچ ۵   یا   موجودی پیچ">
+        <button class="primary" data-a="run">اجرا</button>
+      </div>
+      <div id="msg" class="msg" role="status" aria-live="polite" style="margin-top:10px">خوش آمدید. هر تغییری خودکار ذخیره می‌شود. دستورها را با «راهنما» ببینید.</div>
+    </div>
+    <main id="view"></main>
+  </div>
+</div>
+
+<nav class="bottom" aria-label="منوی اصلی">
+  <button data-v="dash">داشبورد</button>
+  <button data-v="inv">کالا</button>
+  <button data-v="sale">فروش</button>
+  <button data-v="fac">فاکتور</button>
+  <button data-v="cust">مشتری</button>
+  <button data-v="calc">حساب</button>
+  <button data-v="about">درباره</button>
+  <button data-v="bak">تنظیمات</button>
+</nav>
+
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'fandoq-v1', OLD_KEY = 'gorgali-v1', THEME_KEY = 'fandoq-theme';
+const FA = '۰۱۲۳۴۵۶۷۸۹', AR = '٠١٢٣٤٥٦٧٨٩';
+const toEn = s => String(s == null ? '' : s).replace(/[۰-۹٠-٩]/g, d => { let i = FA.indexOf(d); if (i < 0) i = AR.indexOf(d); return i; });
+const norm = s => toEn(s == null ? '' : s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\s+/g, ' ').trim();
+const num = s => Math.floor(Number(toEn(s).replace(/,/g, '')) || 0);
+const pf = s => Math.max(0, Number(toEn(s).replace(/,/g, '')) || 0);
+const fmt = n => (Math.round(Number(n) || 0)).toLocaleString('fa-IR');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const dayKey = t => new Date(t).toDateString();
+const nowStr = () => { try { return new Date().toLocaleString('fa-IR-u-ca-persian', {dateStyle:'medium', timeStyle:'short'}); } catch (e) { return new Date().toLocaleString('fa-IR'); } };
+const timeStr = t => { try { return new Date(t).toLocaleString('fa-IR-u-ca-persian', {dateStyle:'short', timeStyle:'short'}); } catch (e) { return new Date(t).toLocaleString('fa-IR'); } };
+
+function blank() {
+  return { items: [], customers: [], sales: [], invoices: [], invNo: 1,
+    draft: { customerId: '', lines: [], discountPct: 0, taxPct: 0 },
+    settings: { shop: 'فندق', group: '', phone: '', address: '', eco: '', nid: '', logo: '', footerOn: true } };
+}
+function migrate(s) {
+  const b = blank();
+  return {
+    items: (s.items || []).map(i => ({
+      id: i.id || uid(), code: i.code || '', name: i.name || '', brand: i.brand || '', category: i.category || '',
+      unit: i.unit || 'عدد', price: +i.price || 0, cost: +i.cost || 0, stock: +i.stock || 0,
+      minStock: i.minStock == null ? 2 : +i.minStock, image: i.image || ''
+    })),
+    customers: s.customers || [],
+    sales: (s.sales || []).map(x => ({ ...x, cost: +x.cost || 0 })),
+    invoices: s.invoices || [],
+    invNo: s.invNo || 1,
+    draft: { ...b.draft, ...(s.draft || {}), lines: (s.draft && s.draft.lines) || [] },
+    settings: { ...b.settings, ...(s.settings || {}) }
+  };
+}
+function load() {
+  for (const k of [KEY, OLD_KEY]) {
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (s && Array.isArray(s.items)) return migrate(s);
+    } catch (e) {}
+  }
+  return blank();
+}
+
+let state = load();
+const undoStack = [];
+const ui = { view: 'dash', q: '', cat: '', cq: '', pid: '', pqty: 1, sPid: '', sQty: 1, sDisc: 0, calc: '', calcLast: '', mImg: '', mLogo: '', bak: '', viewInv: null, psize: 'A4', tpl: 'blue' };
+let armed = null;
+let lastCanvas = null;
+let lastBlob = null;
+let logoEl = null;
+
+function say(t, k = '') { const m = $('msg'); m.textContent = t; m.className = 'msg ' + k; }
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    $('saved1').textContent = 'ذخیره شد: ' + new Date().toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'});
+  } catch (e) { say('فضای ذخیره‌سازی مرورگر پر است. از بخش پشتیبان نسخه بگیرید.', 'bad'); }
+}
+function setLogoEl() {
+  const src = state.settings.logo;
+  if (!src) { logoEl = null; return; }
+  logoEl = new Image(); logoEl.src = src;
+}
+function change(fn) {
+  const snap = JSON.stringify(state);
+  const r = fn() || {};
+  if (r.err) { say(r.err, 'bad'); return false; }
+  undoStack.push(snap);
+  if (undoStack.length > 30) undoStack.shift();
+  save(); render();
+  say(r.msg || 'انجام شد', 'ok');
+  return true;
+}
+function undo() {
+  if (!undoStack.length) return say('کاری برای برگشت نمانده', 'bad');
+  state = JSON.parse(undoStack.pop());
+  setLogoEl(); save(); render(); say('کار قبلی برگشت داده شد', 'ok');
+}
+function arm(key, fn) {
+  if (armed === key) { armed = null; fn(); }
+  else { armed = key; say('برای تایید دوباره همان دکمه را بزنید', 'info'); render(); }
+}
+
+// ---------- حالت روشن و تیره ----------
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('themeBtn').textContent = t === 'dark' ? 'حالت روشن' : 'حالت تیره';
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+
+// ---------- محاسبات ----------
+function lineUnit(l) { return Math.round(l.price * (1 - (l.disc || 0) / 100)); }
+function totals(lines, dP, tP, freight) {
+  const subtotal = lines.reduce((a, l) => a + l.qty * lineUnit(l), 0);
+  const discount = Math.round(subtotal * (dP || 0) / 100);
+  const fr = Math.max(0, Math.round(freight || 0));
+  const tax = Math.round((subtotal - discount + fr) * (tP || 0) / 100);
+  return { subtotal, discount, freight: fr, tax, total: subtotal - discount + fr + tax };
+}
+function categories() { return [...new Set(state.items.map(i => i.category).filter(Boolean))].sort(); }
+
+function sellItem(it, q, inv, unit) {
+  const price = unit == null ? it.price : unit;
+  if (q <= 0) return { err: 'تعداد باید بیشتر از صفر باشد' };
+  if (it.stock < q) return { err: `فقط ${fmt(it.stock)} عدد «${it.name}» در انبار است` };
+  it.stock -= q;
+  state.sales.push({ id: uid(), t: Date.now(), itemId: it.id, name: it.name, code: it.code, qty: q, price, cost: it.cost, inv: inv || null });
+  return { msg: `${fmt(q)} عدد «${it.name}» فروخته شد` };
+}
+
+// ---------- کالا ----------
+function openProd(id) {
+  const it = id ? state.items.find(i => i.id === id) : { code: '', name: '', brand: '', category: '', unit: 'عدد', price: '', cost: '', stock: '', minStock: 2, image: '' };
+  if (id && !it) return say('کالا پیدا نشد', 'bad');
+  ui.mImg = it.image || '';
+  const cats = categories().map(c => `<option value="${esc(c)}">`).join('');
+  openModal(`<h2>${id ? 'ویرایش کالا' : 'کالای جدید'}</h2>
+    <div class="fgrid">
+      <label>کد کالا<input id="f_code" value="${esc(it.code)}"></label>
+      <label>نام کالا *<input id="f_name" value="${esc(it.name)}"></label>
+      <label>برند<input id="f_brand" value="${esc(it.brand)}"></label>
+      <label>دسته‌بندی<input id="f_cat" list="cats" value="${esc(it.category)}"></label>
+      <label>واحد<input id="f_unit" value="${esc(it.unit)}"></label>
+      <label>قیمت فروش (تومان)<input id="f_price" inputmode="numeric" value="${it.price}"></label>
+      <label>قیمت خرید (تومان)<input id="f_cost" inputmode="numeric" value="${it.cost}"></label>
+      <label>موجودی<input id="f_stock" inputmode="numeric" value="${it.stock}"></label>
+      <label>حداقل موجودی (هشدار)<input id="f_min" inputmode="numeric" value="${it.minStock}"></label>
+    </div>
+    <datalist id="cats">${cats}</datalist>
+    <div class="prev" id="f_prev">${ui.mImg ? `<img src="${ui.mImg}" alt="عکس کالا">` : '<div class="ph">بدون عکس</div>'}
+      <div><label>عکس کالا (اختیاری)<input type="file" id="f_img" accept="image/*"></label>
+      <button class="small ghost" data-a="noImg" style="margin-top:8px">حذف عکس</button></div>
+    </div>
+    <div class="row end" style="margin-top:14px"><button data-a="closeModal">انصراف</button><button class="primary" data-a="saveProd" data-id="${id || ''}">ذخیره کالا</button></div>`);
+}
+function saveProd(id) {
+  const name = norm($('f_name').value);
+  const code = norm($('f_code').value);
+  if (!name) return say('نام کالا را بنویسید', 'bad');
+  if (code && state.items.some(i => i.code === code && i.id !== id)) return say('این کد کالا قبلا ثبت شده', 'bad');
+  const data = {
+    code, name, brand: norm($('f_brand').value), category: norm($('f_cat').value), unit: norm($('f_unit').value) || 'عدد',
+    price: pf($('f_price').value), cost: pf($('f_cost').value), stock: Math.max(0, num($('f_stock').value)),
+    minStock: Math.max(0, num($('f_min').value)), image: ui.mImg
+  };
+  const ok = change(() => {
+    if (id) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return { err: 'کالا پیدا نشد' };
+      Object.assign(it, data); return { msg: 'کالا ویرایش شد' };
+    }
+    state.items.push({ id: uid(), ...data }); return { msg: 'کالا اضافه شد' };
+  });
+  if (ok) closeModal();
+}
+function prodCard(it) {
+  const st = it.stock <= 0 ? 'zero' : it.stock <= it.minStock ? 'low' : '';
+  const badge = it.stock <= 0 ? '<span class="badge zero">ناموجود</span>' : it.stock <= it.minStock ? '<span class="badge low">کم‌موجود</span>' : '<span class="badge ok">موجود</span>';
+  const img = it.image ? `<img class="pimg" src="${it.image}" alt="${esc(it.name)}" loading="lazy">` : `<div class="pimg">${esc(it.name.slice(0, 1))}</div>`;
+  const del = armed === 'i' + it.id;
+  return `<article class="pcard ${st}">${img}
+    <div class="pbody">
+      <div class="row"><span class="pname">${esc(it.name)}</span>${badge}</div>
+      <div class="row"><span class="tag">کد: ${esc(it.code || '-')}</span><span class="tag">${esc(it.brand || 'بدون برند')}</span></div>
+      <div class="row"><span class="muted">${esc(it.category || '')}</span><span class="price">${fmt(it.price)} تومان</span></div>
+      <div class="stockctl">
+        <button class="round" data-a="dec" data-id="${it.id}" aria-label="یک عدد کم کن">−</button>
+        <div class="n" aria-label="موجودی">${fmt(it.stock)}</div>
+        <button class="round" data-a="inc" data-id="${it.id}" aria-label="یک عدد اضافه کن">+</button>
+      </div>
+      <div class="muted" style="font-size:12px">واحد: ${esc(it.unit)} | خرید: ${fmt(it.cost)}</div>
+    </div>
+    <div class="pfoot">
+      <button class="small" data-a="editProd" data-id="${it.id}">ویرایش</button>
+      <button class="small ${del ? 'danger' : ''}" data-a="delProd" data-id="${it.id}">${del ? 'مطمئنی؟' : 'حذف'}</button>
+    </div></article>`;
+}
+function prodList() {
+  const q = norm(ui.q).toLowerCase();
+  const list = state.items.filter(i => (!ui.cat || i.category === ui.cat) &&
+    (!q || [i.name, i.code, i.brand].join(' ').toLowerCase().includes(q)));
+  return list.length ? `<div class="pgrid">${list.map(prodCard).join('')}</div>` : '<p class="empty">کالایی پیدا نشد. با دکمه «کالای جدید» اضافه کنید.</p>';
+}
+function vInv() {
+  const cats = categories();
+  const chip = (val, label) => `<button data-a="cat" data-val="${esc(val)}" aria-pressed="${ui.cat === val}">${esc(label)}</button>`;
+  return `<div class="toolbar">
+    <input data-ui="q" placeholder="جستجوی نام، کد یا برند..." value="${esc(ui.q)}" autocomplete="off" aria-label="جستجوی کالا">
+    <button class="primary" data-a="newProd">+ کالای جدید</button>
+  </div>
+  <div class="chips">${chip('', 'همه')}${cats.map(c => chip(c, c)).join('')}</div>
+  <div id="prodList"></div>`;
+}
+
+// ---------- مشتری ----------
+function openCust(id) {
+  const c = id ? state.customers.find(x => x.id === id) : { name: '', phone: '', city: '', postal: '', address: '', note: '' };
+  if (id && !c) return say('مشتری پیدا نشد', 'bad');
+  openModal(`<h2>${id ? 'ویرایش مشتری' : 'مشتری جدید'}</h2>
+    <div class="fgrid">
+      <label>نام و نام خانوادگی یا نام شرکت *<input id="c_name" value="${esc(c.name)}"></label>
+      <label>تلفن<input id="c_phone" inputmode="tel" value="${esc(c.phone)}"></label>
+      <label>شهر<input id="c_city" value="${esc(c.city)}"></label>
+      <label>کد پستی<input id="c_postal" inputmode="numeric" value="${esc(c.postal)}"></label>
+    </div>
+    <label style="margin-top:10px">نشانی کامل<textarea id="c_addr" rows="3">${esc(c.address)}</textarea></label>
+    <label style="margin-top:10px">یادداشت<input id="c_note" value="${esc(c.note)}"></label>
+    <div class="row end" style="margin-top:14px"><button data-a="closeModal">انصراف</button><button class="primary" data-a="saveCust" data-id="${id || ''}">ذخیره مشتری</button></div>`);
+}
+function saveCust(id) {
+  const name = norm($('c_name').value);
+  if (!name) return say('نام مشتری را بنویسید', 'bad');
+  const data = { name, phone: norm($('c_phone').value), city: norm($('c_city').value), postal: norm($('c_postal').value),
+    address: norm($('c_addr').value), note: norm($('c_note').value) };
+  const ok = change(() => {
+    if (id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return { err: 'مشتری پیدا نشد' };
+      Object.assign(c, data); return { msg: 'مشتری ویرایش شد' };
+    }
+    state.customers.push({ id: uid(), ...data }); return { msg: 'مشتری ثبت شد' };
+  });
+  if (ok) closeModal();
+}
+function custList() {
+  const q = norm(ui.cq).toLowerCase();
+  const list = state.customers.filter(c => !q || [c.name, c.phone, c.city, c.address].join(' ').toLowerCase().includes(q));
+  return list.length ? list.map(c => {
+    const del = armed === 'c' + c.id;
+    const n = state.invoices.filter(x => x.custId === c.id).length;
+    return `<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(c.name)}</b><span class="tag">${fmt(n)} فاکتور</span></div>
+      <div class="muted">${esc([c.phone, c.city, c.postal ? 'کد پستی ' + c.postal : ''].filter(Boolean).join(' | ')) || '-'}</div>
+      ${c.address ? `<div style="font-size:14px">${esc(c.address)}</div>` : ''}
+      ${c.note ? `<div class="muted">یادداشت: ${esc(c.note)}</div>` : ''}
+      <div class="row end" style="margin-top:8px"><button class="small" data-a="editCust" data-id="${c.id}">ویرایش</button>
+      <button class="small ${del ? 'danger' : ''}" data-a="delCust" data-id="${c.id}">${del ? 'مطمئنی؟' : 'حذف'}</button></div></div>`;
+  }).join('') : '<p class="empty">مشتری‌ای پیدا نشد.</p>';
+}
+function vCust() {
+  return `<div class="toolbar"><input data-ui="cq" placeholder="جستجوی مشتری..." value="${esc(ui.cq)}" autocomplete="off" aria-label="جستجوی مشتری">
+    <button class="primary" data-a="newCust">+ مشتری جدید</button></div><div id="custList"></div>`;
+}
+
+// ---------- لوگو و پنل فروشنده ----------
+function hazelSvg() {
+  return `<img src="icons/fandoq-logo.png" alt="لوگوی فندق">`;
+}
+function logoMark(s) { return s.logo ? `<img src="${s.logo}" alt="لوگو">` : hazelSvg(); }
+function sellerBlock() {
+  const s = state.settings;
+  if (s.footerOn === false) return '';
+  const l1 = [s.shop, s.group].filter(Boolean).join(' - ');
+  const l2 = [s.address, s.phone].filter(Boolean).join(' | ');
+  return `<div class="pc" style="text-align:center"><b>${esc(l1)}</b><br><span class="muted">${esc(l2)}</span></div>`;
+}
+function sellerPanel() {
+  const s = state.settings;
+  return `<section class="card seller">
+    <div class="row" style="justify-content:flex-start;gap:12px">
+      <div class="logo big">${logoMark(s)}</div>
+      <div><h3 style="margin:0">پنل فروشنده</h3><div class="muted">این مشخصات روی فاکتور و عکس فاکتور می‌آید</div></div>
+    </div>
+    <div class="fgrid" style="margin-top:12px">
+      <label>نام شرکت<input id="s_shop" value="${esc(s.shop)}"></label>
+      <label>نام مجموعه یا فروشگاه<input id="s_group" value="${esc(s.group || '')}"></label>
+      <label>شماره تماس<input id="s_phone" inputmode="tel" value="${esc(s.phone)}"></label>
+      <label>کد اقتصادی<input id="s_eco" inputmode="numeric" value="${esc(s.eco)}"></label>
+      <label>شناسه ملی<input id="s_nid" inputmode="numeric" value="${esc(s.nid)}"></label>
+    </div>
+    <label style="margin-top:10px">نشانی<input id="s_addr" value="${esc(s.address)}"></label>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="s_foot" ${s.footerOn !== false ? 'checked' : ''}> افزودن این مشخصات به پایین فاکتور</label>
+    <div class="row end" style="margin-top:10px"><button class="primary" data-a="saveSettings">ذخیره پنل فروشنده</button></div>
+  </section>`;
+}
+
+// ---------- داشبورد ----------
+function kpi(label, value, cls) { return `<div class="kpi ${cls || ''}"><small>${label}</small><b>${value}</b></div>`; }
+function vDash() {
+  const tk = dayKey(Date.now());
+  const today = state.sales.filter(s => dayKey(s.t) === tk);
+  const rev = today.reduce((a, s) => a + s.qty * s.price, 0);
+  const prof = today.reduce((a, s) => a + (s.price - s.cost) * s.qty, 0);
+  const stockVal = state.items.reduce((a, i) => a + i.cost * i.stock, 0);
+  const low = state.items.filter(i => i.stock <= i.minStock);
+  const recent = state.invoices.slice(0, 5);
+  return sellerPanel() + `<div class="kpis">
+    ${kpi('فروش امروز (تومان)', fmt(rev))}
+    ${kpi('سود امروز (تومان)', fmt(prof), 'ok')}
+    ${kpi('ارزش خرید انبار (تومان)', fmt(stockVal))}
+    ${kpi('تعداد کالا', fmt(state.items.length))}
+    ${kpi('مشتریان', fmt(state.customers.length))}
+    ${kpi('فاکتورها', fmt(state.invoices.length))}
+  </div>
+  <div class="two">
+    <section class="card"><h3>کالاهای رو به اتمام (${fmt(low.length)})</h3>
+      ${low.length ? low.map(i => `<div class="line"><span>${esc(i.name)} <span class="muted">موجودی: ${fmt(i.stock)}</span></span><button class="small" data-a="inc" data-id="${i.id}">+۱</button></div>`).join('') : '<p class="muted">همه کالاها موجودی کافی دارند.</p>'}
+    </section>
+    <section class="card"><h3>آخرین فاکتورها</h3>
+      ${recent.length ? recent.map(x => `<div class="line"><span>فاکتور ${fmt(x.no)} - ${esc(x.cust.name)}<br><span class="muted">${esc(x.date)}</span></span><button class="small" data-a="openInv" data-id="${x.id}">نمایش</button></div>`).join('') : '<p class="muted">هنوز فاکتوری ثبت نشده.</p>'}
+    </section>
+  </div>`;
+}
+
+// ---------- فروش ----------
+function vSale() {
+  const tk = dayKey(Date.now());
+  const today = state.sales.filter(s => dayKey(s.t) === tk);
+  const rev = today.reduce((a, s) => a + s.qty * s.price, 0);
+  const prof = today.reduce((a, s) => a + (s.price - s.cost) * s.qty, 0);
+  const cnt = today.reduce((a, s) => a + s.qty, 0);
+  const list = [...state.sales].sort((a, b) => b.t - a.t).slice(0, 200);
+  return `<div class="kpis">${kpi('فروش امروز', fmt(rev) + ' تومان')}${kpi('سود امروز', fmt(prof) + ' تومان', 'ok')}${kpi('تعداد فروخته‌شده امروز', fmt(cnt))}</div>
+  <div class="two">
+    <section class="card"><h3>فروش سریع</h3>
+      <label>کالا<select data-ui="sPid"><option value="">انتخاب کنید</option>${state.items.map(i => `<option value="${i.id}" ${i.id === ui.sPid ? 'selected' : ''}>${esc(i.name)} (موجودی ${fmt(i.stock)})</option>`).join('')}</select></label>
+      <div class="grid2"><label>تعداد<input data-ui="sQty" inputmode="numeric" value="${esc(ui.sQty)}"></label>
+      <label>تخفیف (٪)<input data-ui="sDisc" inputmode="decimal" value="${esc(ui.sDisc)}"></label></div>
+      <div id="salePrev"></div>
+      <div class="row end"><button class="primary" data-a="quickSell">ثبت فروش</button></div>
+    </section>
+    <section class="card"><h3>آخرین فروش‌ها</h3>
+      ${list.length ? list.map(s => {
+        const del = armed === 's' + s.id;
+        return `<div class="line"><span><b>${esc(s.name)}</b> <span class="muted">${esc(s.code)}</span><br><span class="muted">${timeStr(s.t)}${s.inv ? ' - از فاکتور' : ''}</span></span>
+        <span style="text-align:left">${fmt(s.qty)} × ${fmt(s.price)} = <b>${fmt(s.qty * s.price)}</b><br><span class="muted">سود: ${fmt((s.price - s.cost) * s.qty)}</span></span>
+        <button class="small ${del ? 'danger' : ''}" data-a="delSale" data-id="${s.id}">${del ? 'مطمئنی؟' : 'حذف'}</button></div>`;
+      }).join('') : '<p class="muted">هنوز فروشی ثبت نشده.</p>'}
+    </section>
+  </div>`;
+}
+function salePrev() {
+  const el = $('salePrev'); if (!el) return;
+  const it = state.items.find(i => i.id === ui.sPid);
+  if (!it) { el.innerHTML = '<p class="muted">یک کالا انتخاب کنید.</p>'; return; }
+  const q = Math.max(1, num(ui.sQty) || 1);
+  const unit = Math.round(it.price * (1 - pf(ui.sDisc) / 100));
+  const total = unit * q;
+  const profit = (unit - it.cost) * q;
+  el.innerHTML = `<div class="kpis" style="margin:10px 0"><div class="kpi"><small>قیمت واحد</small><b>${fmt(unit)}</b></div>
+    <div class="kpi"><small>جمع فروش</small><b>${fmt(total)}</b></div>
+    <div class="kpi ok"><small>سود تخمینی</small><b>${fmt(profit)}</b></div></div>
+    <p class="muted">موجودی بعد از فروش: ${fmt(it.stock - q)} عدد</p>`;
+}
+function quickSell() {
+  const it = state.items.find(i => i.id === ui.sPid);
+  if (!it) return say('اول کالا را انتخاب کنید', 'bad');
+  const q = Math.max(1, num(ui.sQty) || 1);
+  const unit = Math.round(it.price * (1 - pf(ui.sDisc) / 100));
+  change(() => sellItem(it, q, null, unit));
+}
+
+// ---------- فاکتور ----------
+function custOf(id) { return state.customers.find(c => c.id === id); }
+// مشتری فاکتور: اگر نام، تلفن یا نشانی دستی نوشته شده باشد، همان به کار می‌رود
+function draftCust() {
+  const d = state.draft;
+  const c = custSnap(custOf(d.customerId));
+  if (d.cName) c.name = d.cName;
+  if (d.cPhone) c.phone = d.cPhone;
+  if (d.cAddr) c.address = d.cAddr;
+  return c;
+}
+function custSnap(c) { return c ? { name: c.name, phone: c.phone, city: c.city, postal: c.postal, address: c.address } : { name: 'مشتری نقدی' }; }
+function draftInv() {
+  const d = state.draft;
+  const t = totals(d.lines, d.discountPct, d.taxPct, d.freight);
+  return { no: 'پیش‌نویس', date: nowStr(), cust: draftCust(), lines: d.lines, discountPct: d.discountPct, taxPct: d.taxPct, ...t };
+}
+function paperHtml(inv) {
+  const s = state.settings;
+  const c = inv.cust || {};
+  const cline = [c.phone, c.city, c.postal ? 'کد پستی ' + c.postal : ''].filter(Boolean).join(' | ');
+  const rows = inv.lines.map((l, i) => `<tr><td>${fmt(i + 1)}</td><td>${esc(l.name)}</td><td class="num">${fmt(l.qty)}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(l.qty * l.price)}</td></tr>`).join('');
+  const sub = [s.phone, s.address].filter(Boolean).join(' - ');
+  const ids = [s.eco ? 'کد اقتصادی: ' + s.eco : '', s.nid ? 'شناسه ملی: ' + s.nid : ''].filter(Boolean).join(' | ');
+  return `<div class="paper">
+    <div class="ph1"><div>${s.logo ? `<img class="lg" src="${s.logo}" alt="">` : ''}<b style="font-size:16px">${esc(s.shop)}</b><br><small>${esc(sub)}</small>${ids ? `<br><small>${esc(ids)}</small>` : ''}</div>
+      <div style="text-align:left">فاکتور <b>${esc(inv.no)}</b><br><small>${esc(inv.date)}</small></div></div>
+    <div class="pc"><b>مشتری:</b> ${esc(c.name || '-')}<br><span class="muted">${esc(cline)}</span>${c.address ? `<br><span class="muted">${esc(c.address)}</span>` : ''}</div>
+    <div class="pt tblwrap"><table class="tbl"><thead><tr><th>ردیف</th><th>کالا</th><th>تعداد</th><th>قیمت</th><th>جمع</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">کالایی نیست</td></tr>'}</tbody></table></div>
+    <div class="tots">
+      <div><span>جمع فرعی</span><span>${fmt(inv.subtotal)}</span></div>
+      <div><span>تخفیف (${fmt(inv.discountPct || 0)}٪)</span><span>${fmt(inv.discount)}</span></div>
+      <div><span>کرایه بار</span><span>${fmt(inv.freight || 0)}</span></div>
+      <div><span>مالیات (${fmt(inv.taxPct || 0)}٪)</span><span>${fmt(inv.tax)}</span></div>
+      <div class="grand"><span>مبلغ قابل پرداخت</span><span>${fmt(inv.total)} تومان</span></div>
+    </div>
+    ${sellerBlock()}<div class="pf">ساخته شده با فاکتورساز فندق - Fandoq</div></div>`;
+}
+function textOf(inv) {
+  const s = state.settings;
+  const rows = inv.lines.map((l, i) => `${i + 1}. ${l.name} : ${fmt(l.qty)} × ${fmt(l.price)} = ${fmt(l.qty * l.price)}`).join('\n');
+  return `${s.shop}\nفاکتور شماره ${inv.no}\nمشتری: ${inv.cust.name || '-'}\nتاریخ: ${inv.date}\n----------------\n${rows}\n----------------\nجمع فرعی: ${fmt(inv.subtotal)}\nتخفیف: ${fmt(inv.discount)}\nمالیات: ${fmt(inv.tax)}\nجمع کل: ${fmt(inv.total)} تومان\n\nساخته شده با فاکتورساز فندق - Fandoq`;
+}
+function linesHtml() {
+  const d = state.draft;
+  if (!d.lines.length) return '<p class="empty">هنوز کالایی اضافه نشده.</p>';
+  return `<div class="tblwrap"><table class="tbl"><thead><tr><th>کالا</th><th>تعداد</th><th>قیمت</th><th>تخفیف٪</th><th>جمع</th><th></th></tr></thead><tbody>
+    ${d.lines.map((l, i) => `<tr><td>${esc(l.name)}</td>
+      <td><span class="qctl"><button data-a="lq" data-i="${i}" data-d="-1">−</button><b>${fmt(l.qty)}</b><button data-a="lq" data-i="${i}" data-d="1">+</button></span></td>
+      <td class="num">${fmt(l.price)}</td><td><input data-ld="${i}" inputmode="decimal" value="${l.disc || 0}" style="width:72px;min-height:34px;padding:4px 6px" aria-label="تخفیف ردیف"></td><td class="num">${fmt(lineUnit(l) * l.qty)}</td>
+      <td><button class="small" data-a="rmline" data-i="${i}">حذف</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function invHist() {
+  return state.invoices.length ? state.invoices.map(x => `<div class="line"><span><b>فاکتور ${fmt(x.no)}</b> - ${esc(x.cust.name)}<br><span class="muted">${esc(x.date)} | ${fmt(x.total)} تومان</span></span>
+    <span class="row"><button class="small ${ui.viewInv === x.id ? 'primary' : ''}" data-a="view" data-id="${x.id}">نمایش</button>
+    <button class="small" data-a="copyInv" data-id="${x.id}">کپی متن</button></span></div>`).join('') : '<p class="muted">هنوز فاکتوری ثبت نشده.</p>';
+}
+function vFac() {
+  const d = state.draft;
+  const c = custOf(d.customerId);
+  return `<div class="two">
+    <section class="card"><h3>مشتری و کالاها</h3>
+      <label>انتخاب مشتری<select data-ui="dc"><option value="">مشتری نقدی</option>${state.customers.map(x => `<option value="${x.id}" ${x.id === d.customerId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <div class="muted" style="margin:6px 0 12px">${c ? esc([c.phone, c.city, c.postal ? 'کد پستی ' + c.postal : '', c.address].filter(Boolean).join(' | ')) : 'برای مشتری ثابت، از بخش مشتریان ثبت کنید.'}</div>
+      <div class="fgrid" style="margin:8px 0"><label>نام مشتری (دستی)<input data-ui="dName" value="${esc(d.cName || '')}" placeholder="اختیاری"></label><label>تلفن مشتری<input data-ui="dPhone" inputmode="tel" value="${esc(d.cPhone || '')}"></label><label>نشانی مشتری<input data-ui="dAddr" value="${esc(d.cAddr || '')}"></label></div>
+      <div class="toolbar" style="margin-bottom:10px">
+        <select data-ui="pid" style="flex:2"><option value="">کالا را انتخاب کنید</option>${state.items.map(i => `<option value="${i.id}" ${i.id === ui.pid ? 'selected' : ''}>${esc(i.name)} (موجودی ${fmt(i.stock)})</option>`).join('')}</select>
+        <input data-ui="pqty" inputmode="numeric" value="${esc(ui.pqty)}" style="width:90px;flex:none" aria-label="تعداد">
+        <button class="primary" data-a="addline">افزودن</button>
+      </div>
+      <div id="lines">${linesHtml()}</div>
+      <div class="grid2"><label>تخفیف کل فاکتور (٪)<input data-ui="dDisc" inputmode="decimal" value="${d.discountPct || 0}"></label>
+      <label>مالیات (٪)<input data-ui="dTax" inputmode="decimal" value="${d.taxPct || 0}"></label></div>
+      <label style="margin-top:8px">کرایه بار (تومان)<input data-ui="dFreight" inputmode="numeric" value="${d.freight || 0}"></label>
+      <div class="row end"><button class="ghost" data-a="clearDraft">پاک کردن فاکتور</button><button class="dark" data-a="saveinv">ثبت فاکتور و کم کردن از انبار</button></div>
+    </section>
+    <section class="card"><h3>پیش‌نمایش و چاپ</h3>
+      <div class="row" style="margin-bottom:10px">
+        <label style="flex:1">اندازه کاغذ<select data-ui="psize"><option value="A4" ${ui.psize === 'A4' ? 'selected' : ''}>A4 (بزرگ)</option><option value="A5" ${ui.psize === 'A5' ? 'selected' : ''}>A5 (کوچک)</option></select></label>
+        <label style="flex:1">قالب<select data-ui="tpl"><option value="blue" ${ui.tpl === 'blue' ? 'selected' : ''}>آبی</option><option value="navy" ${ui.tpl === 'navy' ? 'selected' : ''}>سرمه‌ای</option><option value="minimal" ${ui.tpl === 'minimal' ? 'selected' : ''}>ساده</option></select></label>
+      </div>
+      <div class="paperwrap" id="facPaper"></div>
+      <div class="row" style="margin-top:10px"><button class="primary" data-a="pngInv">ساخت عکس فاکتور</button><button data-a="copyPng">کپی عکس</button><button data-a="shareImg">اشتراک‌گذاری</button><button data-a="copyDraft">کپی متن</button></div>
+      <div id="facImg" style="margin-top:12px"></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:14px"><h3>فاکتورهای ثبت‌شده</h3>${invHist()}</section>`;
+}
+function currentInv() { if (state.draft.lines.length) return draftInv(); return state.invoices.find(x => x.id === ui.viewInv) || null; }
+function facPaper() {
+  const el = $('facPaper'); if (!el) return;
+  const inv = currentInv();
+  el.innerHTML = inv ? `<div class="${ui.psize === 'A5' ? 'paper a5' : 'paper'}" style="max-width:${ui.psize === 'A5' ? '440px' : '100%'};margin:0 auto">${paperHtml(inv)}</div>`
+    : '<p class="empty">کالایی به فاکتور اضافه کنید تا پیش‌نمایش نشان داده شود.</p>';
+}
+function addLine() {
+  const it = state.items.find(i => i.id === ui.pid);
+  const q = Math.max(1, num(ui.pqty) || 1);
+  if (!it) return say('اول کالا را انتخاب کنید', 'bad');
+  const d = state.draft;
+  const inDraft = d.lines.filter(l => l.itemId === it.id).reduce((a, l) => a + l.qty, 0);
+  if (it.stock - inDraft < q) return say(`فقط ${fmt(it.stock - inDraft)} عدد «${it.name}» باقی مانده`, 'bad');
+  const ex = d.lines.find(l => l.itemId === it.id);
+  if (ex) ex.qty += q; else d.lines.push({ itemId: it.id, name: it.name, code: it.code, price: it.price, qty: q, disc: 0 });
+  save(); render(); say(`«${it.name}» به فاکتور اضافه شد`, 'ok');
+}
+function saveInvoice() {
+  const d = state.draft;
+  if (!d.lines.length) return { err: 'اول کالا به فاکتور اضافه کنید' };
+  for (const l of d.lines) {
+    const it = state.items.find(i => i.id === l.itemId);
+    if (!it || it.stock < l.qty) return { err: `موجودی «${l.name}» کافی نیست` };
+  }
+  const t = totals(d.lines, d.discountPct, d.taxPct, d.freight);
+  const cust = draftCust();
+  const no = state.invNo;
+  const inv = { id: uid(), no, custId: d.customerId || '', cust, date: nowStr(), t: Date.now(),
+    lines: d.lines.map(l => ({ name: l.name, code: l.code, qty: l.qty, price: lineUnit(l), disc: l.disc || 0 })),
+    discountPct: d.discountPct, taxPct: d.taxPct, ...t };
+  const f = 1 - (d.discountPct || 0) / 100;
+  for (const l of d.lines) {
+    const it = state.items.find(i => i.id === l.itemId);
+    const unit = Math.round(lineUnit(l) * f);
+    it.stock -= l.qty;
+    state.sales.push({ id: uid(), t: Date.now(), itemId: it.id, name: it.name, code: it.code, qty: l.qty, price: unit, cost: it.cost, inv: inv.id });
+  }
+  state.invNo++;
+  state.invoices.unshift(inv);
+  ui.viewInv = inv.id;
+  state.draft = { customerId: '', lines: [], discountPct: 0, taxPct: 0, freight: 0, cName: '', cPhone: '', cAddr: '' };
+  return { msg: `فاکتور ${fmt(no)} ثبت شد و از انبار کم شد` };
+}
+
+// ---------- عکس فاکتور (A4 و A5) ----------
+// طرح پایه روی ۸۰۰ × ۱۱۳۱ (نسبت A4) کشیده می‌شود و برای A5 کوچک می‌شود.
+function drawInv(inv, tpl, size) {
+  const P = { blue: ['#1f5fae', '#e9f1fb'], navy: ['#0d2b4e', '#f1f4f8'], minimal: ['#ffffff', '#f5f5f5'] }[tpl || 'blue'];
+  const BW = 800, BH = 1131;
+  const W = size === 'A5' ? 559 : 794, H = Math.round(W * Math.SQRT2), s = W / BW;
+  const M = 32, y0 = 150, F = 'Vazirmatn, Tahoma, sans-serif';
+  const head = tpl === 'minimal' ? '#111418' : '#ffffff';
+  const ink = '#111418', acc = tpl === 'minimal' ? '#111418' : P[0];
+  const tt = y0 + (inv.cust.address ? 100 : 80);
+  const n = Math.max(1, inv.lines.length);
+  const rowH = Math.max(22, Math.min(40, (BH - tt - 40 - 300) / n));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.setTransform(s, 0, 0, s, 0, 0);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, BW, BH);
+  g.fillStyle = P[0]; g.fillRect(0, 0, BW, 110);
+  if (tpl === 'minimal') { g.fillStyle = '#111418'; g.fillRect(0, 108, BW, 3); }
+  g.direction = 'rtl'; g.textBaseline = 'middle';
+  let tx = BW - M;
+  if (logoEl && logoEl.complete && logoEl.naturalWidth) { g.drawImage(logoEl, BW - M - 70, 16, 70, 70); tx = BW - M - 84; }
+  g.textAlign = 'right'; g.fillStyle = head; g.font = 'bold 28px ' + F;
+  g.fillText(state.settings.shop || 'فندق', tx, 38);
+  g.font = '14px ' + F;
+  const sub = [state.settings.phone, state.settings.address].filter(Boolean).join('  |  ');
+  const ids = [state.settings.eco ? 'کد اقتصادی ' + state.settings.eco : '', state.settings.nid ? 'شناسه ملی ' + state.settings.nid : ''].filter(Boolean).join('  |  ');
+  g.fillText(sub || ' ', tx, 66);
+  if (ids) g.fillText(ids, tx, 88);
+  g.textAlign = 'left'; g.font = 'bold 24px ' + F; g.fillText('فاکتور ' + inv.no, M, 38);
+  g.font = '15px ' + F; g.fillText(inv.date, M, 70);
+  const bh = inv.cust.address ? 80 : 60;
+  g.fillStyle = P[1]; g.fillRect(M, y0, BW - 2 * M, bh);
+  g.textAlign = 'right'; g.fillStyle = ink;
+  g.font = 'bold 18px ' + F; g.fillText('مشتری: ' + (inv.cust.name || '-'), BW - M - 14, y0 + 22);
+  g.font = '15px ' + F;
+  g.fillText([inv.cust.phone, inv.cust.city, inv.cust.postal ? 'کد پستی ' + inv.cust.postal : ''].filter(Boolean).join('  |  ') || ' ', BW - M - 14, y0 + 46);
+  if (inv.cust.address) g.fillText(trunc(g, inv.cust.address, BW - 2 * M - 28), BW - M - 14, y0 + 68);
+  g.fillStyle = acc; g.fillRect(M, tt, BW - 2 * M, 40);
+  g.fillStyle = head; g.font = 'bold 16px ' + F;
+  g.textAlign = 'right'; g.fillText('کالا', 740, tt + 20); g.fillText('تعداد', 540, tt + 20); g.fillText('قیمت', 650, tt + 20);
+  g.textAlign = 'left'; g.fillText('جمع', M + 12, tt + 20);
+  inv.lines.forEach((l, i) => {
+    const y = tt + 40 + i * rowH, mid = y + rowH / 2;
+    if (i % 2) { g.fillStyle = P[1]; g.fillRect(M, y, BW - 2 * M, rowH); }
+    g.fillStyle = ink; g.font = '16px ' + F; g.textAlign = 'right';
+    g.fillText(trunc(g, (i + 1) + '. ' + l.name, 300), 740, mid);
+    g.fillText(fmt(l.qty), 540, mid);
+    g.fillText(fmt(l.price), 650, mid);
+    g.textAlign = 'left'; g.fillText(fmt(l.qty * l.price), M + 12, mid);
+  });
+  let ty = tt + 40 + n * rowH + 20;
+  g.font = '17px ' + F; g.fillStyle = ink;
+  [['جمع فرعی', fmt(inv.subtotal)], ['تخفیف (' + fmt(inv.discountPct || 0) + '٪)', fmt(inv.discount)], ['کرایه بار', fmt(inv.freight || 0)], ['مالیات (' + fmt(inv.taxPct || 0) + '٪)', fmt(inv.tax)]].forEach(([k, v]) => {
+    g.textAlign = 'right'; g.fillText(k, BW - M - 14, ty);
+    g.textAlign = 'left'; g.fillText(v, M + 14, ty); ty += 30;
+  });
+  g.fillStyle = acc; g.fillRect(M, ty + 4, BW - 2 * M, 48);
+  g.fillStyle = head; g.font = 'bold 20px ' + F;
+  g.textAlign = 'right'; g.fillText('مبلغ قابل پرداخت', BW - M - 14, ty + 28);
+  g.textAlign = 'left'; g.fillText(fmt(inv.total) + ' تومان', M + 14, ty + 28);
+  g.fillStyle = '#6b7685'; g.font = '13px ' + F; g.textAlign = 'center';
+  if (state.settings.footerOn !== false) {
+    g.fillStyle = ink; g.font = 'bold 15px ' + F;
+    g.fillText([state.settings.shop, state.settings.group].filter(Boolean).join(' - '), BW / 2, BH - 70);
+    g.font = '14px ' + F;
+    g.fillText([state.settings.address, state.settings.phone].filter(Boolean).join('  |  '), BW / 2, BH - 48);
+  }
+  g.fillStyle = '#6b7685'; g.font = '13px ' + F;
+  g.fillText('ساخته شده با فاکتورساز فندق - Fandoq', BW / 2, BH - 22);
+  return c;
+}
+function trunc(g, s, max) { if (g.measureText(s).width <= max) return s; while (s.length && g.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; }
+function makeInvImg() {
+  const inv = currentInv();
+  if (!inv) return say('اول یک فاکتور بسازید یا نمایش دهید', 'bad');
+  lastCanvas = drawInv(inv, ui.tpl, ui.psize);
+  lastBlob = null;
+  lastCanvas.toBlob(b => { lastBlob = b; }, 'image/png');
+  $('facImg').innerHTML = `<img src="${lastCanvas.toDataURL('image/png')}" alt="عکس فاکتور" style="width:100%;max-width:${ui.psize === 'A5' ? '440px' : '620px'};display:block;margin:0 auto;border:1px solid var(--line);border-radius:12px"><p class="muted" style="text-align:center">برای ذخیره: روی عکس نگه دارید یا راست‌کلیک کنید و «ذخیره» را بزنید.</p>`;
+  say('عکس فاکتور ' + (ui.psize === 'A5' ? 'A5' : 'A4') + ' ساخته شد', 'ok');
+}
+function copyPng() {
+  if (!lastCanvas) return say('اول عکس فاکتور را بسازید', 'bad');
+  lastCanvas.toBlob(b => {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': b })])
+        .then(() => say('عکس فاکتور کپی شد. در واتساپ یا تلگرام جای‌گذاری کنید', 'ok'))
+        .catch(() => say('کپی عکس در این مرورگر ممکن نیست. عکس را نگه دارید و ذخیره کنید', 'info'));
+    } else say('کپی عکس در این مرورگر ممکن نیست. عکس را نگه دارید و ذخیره کنید', 'info');
+  }, 'image/png');
+}
+
+function shareImg() {
+  if (!lastBlob) return say('اول عکس فاکتور را بسازید', 'bad');
+  const name = 'invoice-' + (ui.viewInv || 'draft') + '.png';
+  const file = new File([lastBlob], name, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: 'فاکتور' }).catch(() => {});
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(lastBlob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  say('عکس فاکتور دانلود شد. از فایل دانلودی برای ارسال استفاده کنید', 'ok');
+}
+
+// ---------- ماشین حساب ----------
+const CALC_ROWS = [['C', '⌫', '%', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['0', '.', '=']];
+function vCalc() {
+  const keys = CALC_ROWS.map(r => r.map(k => {
+    const cls = k === '=' ? 'eq' : k === 'C' || k === '⌫' ? 'cl' : /[÷×−+%]/.test(k) ? 'op' : '';
+    return `<button class="${cls}" data-a="ck" data-k="${k}">${k}</button>`;
+  }).join('')).join('');
+  return `<div class="calc"><div class="disp"><small>${esc(ui.calcLast)}</small><div>${esc(ui.calc || '0')}</div></div>
+    <div class="keys">${keys}</div>
+    <p class="muted" style="text-align:center">می‌توانید با صفحه‌کلید هم بنویسید. Enter = مساوی، Esc = پاک کردن</p>
+    <div class="row" style="justify-content:center"><button data-a="copyCalc">کپی نتیجه</button></div></div>`;
+}
+function calcPress(k) {
+  if (k === 'C') { ui.calc = ''; ui.calcLast = ''; }
+  else if (k === '⌫') ui.calc = ui.calc.slice(0, -1);
+  else if (k === '=') {
+    const raw = ui.calc; if (!raw) return;
+    let e = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d+(?:\.\d+)?)%/g, '($1/100)').replace(/[+\-*/.]+$/, '');
+    if (!/^[\d+\-*/().\s]+$/.test(e)) return say('عبارت نامعتبر است', 'bad');
+    let r;
+    try { r = Function('"use strict";return (' + e + ')')(); } catch (x) { return say('عبارت نامعتبر است', 'bad'); }
+    if (!isFinite(r)) return say('نتیجه تعریف نشده است', 'bad');
+    r = Math.round(r * 1e6) / 1e6;
+    ui.calcLast = raw + ' ='; ui.calc = String(r);
+  }
+  else {
+    const last = ui.calc.slice(-1);
+    if (/[+\-×÷]/.test(k) && /[+\-×÷]/.test(last)) ui.calc = ui.calc.slice(0, -1);
+    ui.calc += k;
+  }
+  renderView();
+}
+
+// ---------- درباره ----------
+function vAbout() {
+  return `<div class="two">
+    <section class="card"><h3>درباره فاکتورساز فندق</h3>
+      <p>فندق یک برنامه ساده برای مدیریت انبار، ثبت فروش و صدور فاکتور است. کالاها را با کد، برند و عکس ثبت می‌کنید، موجودی را با دکمه‌های + و − تنظیم می‌کنید و فاکتور را با تخفیف و مالیات می‌سازید. فاکتور را به‌صورت عکس A4 یا A5 هم می‌توانید بسازید.</p>
+      <h3 style="margin-top:14px">امکانات</h3>
+      <ul class="feat"><li>مدیریت کالا با کد، برند، دسته، عکس و هشدار موجودی</li><li>جستجو و فیلتر دسته‌بندی کالاها</li><li>فروش سریع و محاسبه خودکار سود</li><li>فاکتور با مشتری، تخفیف، مالیات و مشخصات شرکت</li><li>عکس فاکتور در اندازه A4 و A5 با سه قالب</li><li>حالت روشن و تیره</li><li>ماشین حساب، برگشت (Ctrl+Z) و ذخیره (Ctrl+S)</li><li>پشتیبان متنی و کار آفلاین پس از نصب</li></ul>
+    </section>
+    <section class="card"><h3>سازنده</h3><p class="big">محمدامین حاجی زاده</p><p class="muted">فاکتورساز فندق - Fandoq</p></section>
+  </div>`;
+}
+
+// ---------- تنظیمات و پشتیبان ----------
+function vBak() {
+  const s = state.settings;
+  return `<div class="two">
+    <section class="card"><h3>مشخصات شرکت (روی فاکتور)</h3>
+      <div class="fgrid">
+        <label>نام شرکت یا فروشگاه<input id="s_shop" value="${esc(s.shop)}"></label>
+        <label>تلفن<input id="s_phone" inputmode="tel" value="${esc(s.phone)}"></label>
+        <label>کد اقتصادی<input id="s_eco" inputmode="numeric" value="${esc(s.eco)}"></label>
+        <label>شناسه ملی<input id="s_nid" inputmode="numeric" value="${esc(s.nid)}"></label>
+      </div>
+      <label style="margin-top:10px">نشانی شرکت<input id="s_addr" value="${esc(s.address)}"></label>
+      <div class="prev" style="margin-top:12px">${s.logo ? `<img src="${s.logo}" alt="لوگو">` : '<div class="ph">بدون لوگو</div>'}
+        <div><label>لوگوی شرکت (اختیاری)<input type="file" id="s_logo" accept="image/*"></label>
+        <button class="small" data-a="noLogo" style="margin-top:8px">حذف لوگو</button></div></div>
+      <div class="row end" style="margin-top:12px"><button class="primary" data-a="saveSettings">ذخیره مشخصات</button></div>
+    </section>
+    <section class="card"><h3>پشتیبان و انتقال به دستگاه دیگر</h3>
+      <p class="muted">متن پشتیبان را کپی کنید و در یادداشت یا پیامک خودتان بگذارید. در دستگاه دیگر همین متن را در کادر زیر بچسبانید و «بازیابی» را بزنید.</p>
+      <div class="row"><button class="primary" data-a="makeBak">ساخت متن پشتیبان</button><button data-a="copyBak">کپی متن پشتیبان</button></div>
+      <textarea id="bakTxt" rows="5" style="margin-top:10px;direction:ltr;font-size:12px" placeholder="متن پشتیبان را اینجا بچسبانید">${esc(ui.bak)}</textarea>
+      <div class="row end" style="margin-top:8px"><button class="dark" data-a="restore">بازیابی از متن</button></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:14px"><h3>خطر</h3>
+    <p class="muted">با پاک کردن همه اطلاعات، کالاها، مشتریان، فروش‌ها و فاکتورها حذف می‌شوند. با «برگشت» می‌توانید برگردانید.</p>
+    <button class="danger" data-a="resetAll">پاک کردن همه اطلاعات</button></section>`;
+}
+
+// ---------- مودال ----------
+function openModal(html) { $('sheet').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); $('sheet').innerHTML = ''; ui.mImg = ''; }
+function compressImg(file, max) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onerror = rej;
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = rej;
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+// ---------- رندر ----------
+const VIEWS = { dash: vDash, inv: vInv, sale: vSale, fac: vFac, cust: vCust, calc: vCalc, about: vAbout, bak: vBak };
+const TITLES = { dash: 'داشبورد', inv: 'کالاها و انبار', sale: 'فروش', fac: 'فاکتور مشتری', cust: 'مشتریان', calc: 'ماشین حساب', about: 'درباره برنامه', bak: 'تنظیمات و پشتیبان' };
+
+function renderView() {
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-current', String(b.dataset.v === ui.view)));
+  $('title').textContent = TITLES[ui.view];
+  $('view').innerHTML = VIEWS[ui.view]();
+  postRender();
+}
+function postRender() {
+  if (ui.view === 'inv') $('prodList').innerHTML = prodList();
+  if (ui.view === 'cust') $('custList').innerHTML = custList();
+  if (ui.view === 'sale') salePrev();
+  if (ui.view === 'fac') facPaper();
+  const sl = $('sideLogo');
+  sl.innerHTML = logoMark(state.settings);
+  $('topLogo').innerHTML = logoMark(state.settings);
+}
+function render() { renderView(); }
+function go(v) { ui.view = v; armed = null; renderView(); window.scrollTo({ top: 0 }); }
+
+// ---------- رویدادها ----------
+document.addEventListener('click', e => {
+  const nav = e.target.closest('[data-v]');
+  if (nav) return go(nav.dataset.v);
+  if (e.target.id === 'modal') return closeModal();
+  const t = e.target.closest('[data-a]');
+  if (!t) return;
+  const a = t.dataset.a, id = t.dataset.id;
+  const it = id ? state.items.find(i => i.id === id) : null;
+  switch (a) {
+    case 'theme': toggleTheme(); break;
+    case 'undo': undo(); break;
+    case 'save': save(); say('ذخیره شد ✓', 'ok'); break;
+    case 'run': runCmd(); break;
+    case 'closeModal': closeModal(); break;
+    case 'cat': ui.cat = t.dataset.val; renderView(); break;
+    case 'newProd': openProd(); break;
+    case 'editProd': openProd(id); break;
+    case 'saveProd': saveProd(id || null); break;
+    case 'noImg': ui.mImg = ''; $('f_prev').innerHTML = '<div class="ph">بدون عکس</div><div><label>عکس کالا (اختیاری)<input type="file" id="f_img" accept="image/*"></label><button class="small" data-a="noImg" style="margin-top:8px">حذف عکس</button></div>'; break;
+    case 'delProd': if (it) arm('i' + id, () => change(() => { state.items = state.items.filter(i => i.id !== id); return { msg: 'کالا حذف شد' }; })); break;
+    case 'inc': if (it) change(() => { it.stock += 1; return { msg: `یک عدد به «${it.name}» اضافه شد` }; }); break;
+    case 'dec': if (it) change(() => {
+      if (it.stock < 1) return { err: 'موجودی این کالا صفر است' };
+      it.stock -= 1; return { msg: `یک عدد از «${it.name}» کم شد` };
+    }); break;
+    case 'newCust': openCust(); break;
+    case 'editCust': openCust(id); break;
+    case 'saveCust': saveCust(id || null); break;
+    case 'delCust': arm('c' + id, () => change(() => { state.customers = state.customers.filter(c => c.id !== id); return { msg: 'مشتری حذف شد' }; })); break;
+    case 'quickSell': quickSell(); break;
+    case 'delSale': arm('s' + id, () => change(() => {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return { err: 'این فروش پیدا نشد' };
+      if (s.inv) return { err: 'این فروش از فاکتور است. از فاکتور جداگانه اصلاح کنید' };
+      const p = state.items.find(i => i.id === s.itemId);
+      if (p) p.stock += s.qty;
+      state.sales = state.sales.filter(x => x.id !== id);
+      return { msg: 'فروش حذف شد و کالا به انبار برگشت' };
+    })); break;
+    case 'addline': addLine(); break;
+    case 'lq': {
+      const l = state.draft.lines[+t.dataset.i]; if (!l) break;
+      const it2 = state.items.find(i => i.id === l.itemId);
+      const nq = l.qty + Number(t.dataset.d);
+      if (nq < 1) return say('حداقل تعداد ۱ است', 'bad');
+      if (it2 && nq > it2.stock) return say(`فقط ${fmt(it2.stock)} عدد موجود است`, 'bad');
+      l.qty = nq; save(); render(); break;
+    }
+    case 'rmline': state.draft.lines.splice(+t.dataset.i, 1); save(); render(); break;
+    case 'clearDraft': state.draft = { customerId: '', lines: [], discountPct: 0, taxPct: 0 }; save(); render(); say('فاکتور پاک شد', 'info'); break;
+    case 'saveinv': change(saveInvoice); break;
+    case 'view': ui.viewInv = id; render(); break;
+    case 'openInv': ui.viewInv = id; go('fac'); break;
+    case 'pngInv': makeInvImg(); break;
+    case 'copyPng': copyPng(); break;
+    case 'shareImg': shareImg(); break;
+    case 'drawer': openModal(`<h2>دسته‌بندی‌ها</h2><div style="display:flex;flex-direction:column;gap:8px"><button style="justify-content:flex-start" data-a="catPick" data-val="">همه کالاها</button>${categories().map(c => `<button style="justify-content:flex-start" data-a="catPick" data-val="${esc(c)}">${esc(c)}</button>`).join('')}</div>`); break;
+    case 'catPick': ui.cat = t.dataset.val; closeModal(); renderView(); break;
+    case 'copyDraft': copyText(textOf(draftInv())); break;
+    case 'copyInv': { const x = state.invoices.find(v => v.id === id); if (x) copyText(textOf(x)); break; }
+    case 'ck': calcPress(t.dataset.k); break;
+    case 'copyCalc': copyText(ui.calc || '0'); break;
+    case 'saveSettings': {
+      const cur = state.settings;
+      state.settings = { ...cur,
+        shop: norm($('s_shop').value) || 'فندق',
+        group: $('s_group') ? norm($('s_group').value) : cur.group,
+        phone: norm($('s_phone').value), address: norm($('s_addr').value),
+        eco: toEn(norm($('s_eco').value)), nid: toEn(norm($('s_nid').value)),
+        footerOn: $('s_foot') ? $('s_foot').checked : cur.footerOn };
+      setLogoEl(); save(); render(); say('مشخصات شرکت ذخیره شد', 'ok'); break;
+    }
+    case 'noLogo': state.settings = { ...state.settings, logo: '' }; setLogoEl(); save(); render(); break;
+    case 'makeBak': ui.bak = JSON.stringify(state); $('bakTxt').value = ui.bak; say('متن پشتیبان ساخته شد. حالا کپی کنید.', 'info'); break;
+    case 'copyBak': ui.bak = JSON.stringify(state); copyText(ui.bak); break;
+    case 'restore': {
+      let obj;
+      try { obj = JSON.parse($('bakTxt').value); } catch (x) { return say('متن پشتیبان معتبر نیست', 'bad'); }
+      if (!obj || !Array.isArray(obj.items)) return say('این متن پشتیبان فندق نیست', 'bad');
+      undoStack.push(JSON.stringify(state));
+      state = migrate(obj); setLogoEl(); save(); ui.bak = ''; render(); say('اطلاعات بازیابی شد', 'ok'); break;
+    }
+    case 'resetAll': arm('reset', () => { undoStack.push(JSON.stringify(state)); state = blank(); setLogoEl(); save(); render(); say('همه اطلاعات پاک شد. با برگشت می‌توانید برگردانید.', 'info'); }); break;
+  }
+});
+
+function copyText(text) {
+  if (!text) return say('متنی برای کپی نیست', 'bad');
+  navigator.clipboard.writeText(text)
+    .then(() => say('کپی شد', 'ok'))
+    .catch(() => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); say('متن انتخاب شد. با Ctrl+C کپی کنید', 'info'); setTimeout(() => ta.remove(), 60000); });
+}
+
+document.addEventListener('input', e => onField(e));
+document.addEventListener('change', e => {
+  onField(e);
+  const el = e.target;
+  if (el.id === 'f_img' && el.files[0]) {
+    compressImg(el.files[0], 320).then(d => {
+      ui.mImg = d;
+      $('f_prev').innerHTML = `<img src="${d}" alt="عکس کالا"><div><label>عکس کالا (اختیاری)<input type="file" id="f_img" accept="image/*"></label><button class="small" data-a="noImg" style="margin-top:8px">حذف عکس</button></div>`;
+    }).catch(() => say('خواندن عکس ممکن نشد', 'bad'));
+  }
+  if (el.id === 's_logo' && el.files[0]) {
+    compressImg(el.files[0], 300).then(d => {
+      state.settings = { ...state.settings, logo: d };
+      setLogoEl(); save(); render(); say('لوگو ذخیره شد', 'ok');
+    }).catch(() => say('خواندن لوگو ممکن نشد', 'bad'));
+  }
+});
+function onField(e) {
+  const el = e.target;
+  if (el.dataset && el.dataset.ld !== undefined) { const l = state.draft.lines[+el.dataset.ld]; if (l) { l.disc = Math.min(100, pf(el.value)); save(); facPaper(); } return; }
+  const k = el.dataset && el.dataset.ui;
+  if (!k) return;
+  if (k === 'dName' || k === 'dPhone' || k === 'dAddr') { state.draft[{ dName: 'cName', dPhone: 'cPhone', dAddr: 'cAddr' }[k]] = el.value; save(); facPaper(); return; }
+  if (k === 'dFreight') { state.draft.freight = pf(el.value); save(); facPaper(); return; }
+  if (k === 'dc') { state.draft.customerId = el.value; save(); render(); return; }
+  if (k === 'dDisc') { state.draft.discountPct = pf(el.value); save(); facPaper(); return; }
+  if (k === 'dTax') { state.draft.taxPct = pf(el.value); save(); facPaper(); return; }
+  if (k === 'psize' || k === 'tpl') { ui[k] = el.value; facPaper(); return; }
+  ui[k] = el.value;
+  if (k === 'q') $('prodList').innerHTML = prodList();
+  if (k === 'cq') $('custList').innerHTML = custList();
+  if (k === 'sPid' || k === 'sQty' || k === 'sDisc') salePrev();
+}
+
+function runCmd() {
+  const raw = norm($('cmd').value);
+  if (!raw) return;
+  $('cmd').value = '';
+  if (raw === 'برگشت') return undo();
+  if (raw === 'راهنما') return say('دستورها: «فروش پیچ ۵»، «ورود میخ ۲۰»، «خروج پیچ ۱»، «موجودی پیچ»، «برگشت». اگر عدد ننویسید یعنی ۱ عدد.', 'info');
+  const m = raw.match(/^(فروش|ورود|خروج|موجودی)\s+(.+?)(?:\s+(\d+))?$/);
+  if (!m) return say('دستور را نفهمیدم. بنویسید: راهنما', 'bad');
+  const cmd = m[1], name = m[2], q = Math.max(1, +(m[3] || 1));
+  const it = state.items.find(i => i.name === name) || state.items.find(i => i.name.includes(name));
+  if (!it) return say(`کالایی با نام «${name}» پیدا نشد`, 'bad');
+  if (cmd === 'موجودی') return say(`موجودی «${it.name}»: ${fmt(it.stock)} عدد`, 'info');
+  if (cmd === 'فروش') return change(() => sellItem(it, q, null, null));
+  if (cmd === 'ورود') return change(() => { it.stock += q; return { msg: `${fmt(q)} عدد به «${it.name}» اضافه شد` }; });
+  if (cmd === 'خروج') return change(() => {
+    if (it.stock < q) return { err: `فقط ${fmt(it.stock)} عدد موجود است` };
+    it.stock -= q; return { msg: `${fmt(q)} عدد از «${it.name}» کم شد` };
+  });
+}
+
+document.addEventListener('keydown', e => {
+  const active = document.activeElement;
+  const typing = active && /INPUT|TEXTAREA|SELECT/.test(active.tagName);
+  const mod = e.ctrlKey || e.metaKey;
+  const k = e.key.toLowerCase();
+  if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) { closeModal(); return; }
+  if (mod && k === 's') { e.preventDefault(); save(); say('ذخیره شد ✓', 'ok'); return; }
+  if (mod && k === 'z' && !typing) { e.preventDefault(); undo(); return; }
+  if (mod && k === 'c' && !typing && !getSelection().toString() && ui.view === 'fac') {
+    const el = $('facPaper');
+    if (el && el.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('متن فاکتور انتخاب شد. Ctrl+C را بزنید', 'info'); }
+    return;
+  }
+  if (e.key === 'Enter' && active && active.id === 'cmd') { e.preventDefault(); runCmd(); return; }
+  if (ui.view === 'calc' && !typing && !mod) {
+    const map = { '/': '÷', '*': '×', '-': '−', '+': '+', '%': '%', '.': '.', Enter: '=', '=': '=', Backspace: '⌫', Escape: 'C', Delete: 'C' };
+    const key = map[e.key] || (/^[0-9]$/.test(e.key) ? e.key : null);
+    if (key) { e.preventDefault(); calcPress(key); }
+  }
+});
+
+// ---------- راه‌اندازی ----------
+applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+setLogoEl();
+$('cmd').setAttribute('enterkeyhint', 'send');
+renderView();
+save();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

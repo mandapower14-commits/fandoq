@@ -1,0 +1,22 @@
+ساخت نصب‌کننده فندق در ویندوز
+=============================
+
+این بسته شامل سورس برنامه و لوگوی فندق است. فایل نصب ویندوز هنوز در این ZIP وجود ندارد؛ ساخت نهایی باید روی Windows انجام شود.
+
+پیش‌نیازها (فقط بار اول):
+1) Rust را از https://rustup.rs نصب کن.
+2) Visual Studio Build Tools 2022 را نصب کن و workload با نام Desktop development with C++ را انتخاب کن.
+3) PowerShell را از منوی Start با عنوان Developer PowerShell for VS 2022 باز کن.
+
+ساخت:
+1) ZIP را Extract کن.
+2) وارد پوشه fandoq-exe شو.
+3) روی فایل build-windows.ps1 راست‌کلیک و Run with PowerShell بزن؛ یا در PowerShell اجرا کن:
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\build-windows.ps1
+
+نصب‌کننده NSIS در این مسیر ساخته می‌شود:
+src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis\
+
+نام خروجی معمولاً fandoq_1.0.0_x64-setup.exe است. فایل اجرایی برنامه داخل نصب، fandoq.exe خواهد بود.
+در اولین اجرا، WebView2 Runtime در صورت نیاز از اینترنت نصب می‌شود.
